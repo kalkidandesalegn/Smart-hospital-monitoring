@@ -1,0 +1,53 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: hospital_mqtt_broker
+    ports:
+      - "1886:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    container_name: hospital_mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: hospital_monitoring
+      MYSQL_USER: hospitaluser
+      MYSQL_PASSWORD: hospitalpass
+    ports:
+      - "3311:3306"
+    volumes:
+      - ./database/mysql_schema.sql:/docker-entrypoint-initdb.d/mysql_schema.sql
+      - hospital_mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7
+    container_name: hospital_mongodb_db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpass
+    ports:
+      - "27021:27017"
+    volumes:
+      - hospital_mongo_data:/data/db
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5
+    container_name: hospital_neo4j_db
+    environment:
+      NEO4J_AUTH: neo4j/password123
+    ports:
+      - "7477:7474"
+      - "7690:7687"
+    volumes:
+      - hospital_neo4j_data:/data
+    restart: unless-stopped
+
+volumes:
+  hospital_mysql_data:
+  hospital_mongo_data:
+  hospital_neo4j_data:

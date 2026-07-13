@@ -1,0 +1,25 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Environment variables and passwords
+.env
+
+# macOS files
+.DS_Store
+
+# VS Code local settings
+.vscode/
+
+# Database data folders
+mysql_data/
+mongodb_data/
+mongo_data/
+neo4j_data/
+
+# Logs
+*.log
